@@ -199,8 +199,8 @@ def get_model_task_token_spend():
     # Share of total tokens across different task types
     macro_tokens_df = pd.DataFrame(
         data["data"]["tokens"]["macroCategories"],
-        columns=["key", "label", "tokenShare"],
-    ).sort_values("tokenShare", ascending=False, ignore_index=True)
+        columns=["key", "label", "spendShare"],  # API reuses the name "spendShare" for tokens
+    ).rename(columns={"spendShare": "tokenShare"}).sort_values("tokenShare", ascending=False, ignore_index=True)
     macro_tokens_df['date'] = date.today()
     
     # Tokens across models for different task types
@@ -317,3 +317,4 @@ def get_providers_info():
         axis=1,
     )
     providers_df['date'] = date.today()
+    return providers_df
