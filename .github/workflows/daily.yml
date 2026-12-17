@@ -10,7 +10,8 @@ permissions:
   contents: write  # lets the job push the new CSVs
 
 concurrency:
-  group: openrouter-data  # shared with the other workflow so they never push at once
+  group: openrouter-data  # shared by all workflows so they never push at once
+  queue: max  # wait in line; by default GitHub cancels all but one waiting run
 
 jobs:
   run:
