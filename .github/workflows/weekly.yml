@@ -1,0 +1,41 @@
+name: Weekly OpenRouter data
+
+on:
+  schedule:
+    - cron: "17 14 * * 1"  # 14:17 UTC every Monday (9:17am EST / 10:17am EDT)
+  workflow_dispatch:  # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write  # lets the job push the new CSVs
+
+concurrency:
+  group: openrouter-data  # shared with the other workflow so they never push at once
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Fetch data
+        run: python run_weekly.py
+
+      - name: Commit outputs
+        if: ${{ !cancelled() }}  # save what succeeded even if one endpoint failed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p outputs
+          git add outputs
+          git diff --cached --quiet && exit 0
+          git commit -m "Weekly data $(date -u +%F)"
+          git pull --rebase
+          git push
