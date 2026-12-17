@@ -1,0 +1,41 @@
+name: Build Excel file
+
+on:
+  schedule:
+    - cron: "0 8 * * *"  # 8:00am every day, after the 7:00am data runs
+      timezone: "America/New_York"  # adjusts for daylight saving
+  workflow_dispatch:  # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write  # lets the job update the release that holds the Excel file
+
+concurrency:
+  group: openrouter-data  # shared by all workflows, so this waits for any data run in progress
+  queue: max  # wait in line; by default GitHub cancels all but one waiting run
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}  # latest commit, including data saved while waiting in line
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Build Excel file
+        run: python openrouter.py
+
+      - name: Publish to the excel-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view excel-latest > /dev/null 2>&1 ||
+            gh release create excel-latest --title "OpenRouter history (Excel)" --notes "Rebuilt daily from outputs/."
+          gh release upload excel-latest openrouter_history.xlsx --clobber
