@@ -1,0 +1,20 @@
+# Comments start with #
+
+# A specific file
+.env
+
+# All files with an extension
+*.log
+
+# A folder, anywhere in the repo
+node_modules/
+
+# A folder only at the repo root
+/build/
+
+# Everything in a folder except one file
+config/*
+!config/example.json
+
+# Any depth
+**/temp/
