@@ -2,7 +2,7 @@ name: Weekly OpenRouter data
 
 on:
   schedule:
-    - cron: "0 7 * * 1"  # 7:00am every Monday
+    - cron: "17 7 * * 1"  # 7:17am every Monday; off the hour to avoid GitHub delays
       timezone: "America/New_York"  # adjusts for daylight saving
   workflow_dispatch:  # adds a "Run workflow" button in the Actions tab
 
