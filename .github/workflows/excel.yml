@@ -2,8 +2,7 @@ name: Build Excel file
 
 on:
   schedule:
-    - cron: "7 8 * * *"  # 8:07am every day, after the data runs that start around 7am
-      timezone: "America/New_York"  # adjusts for daylight saving
+    - cron: "7 13 * * *"  # 13:07 UTC every day (8:07am EST / 9:07am EDT), after the data runs
   workflow_dispatch:  # adds a "Run workflow" button in the Actions tab
 
 permissions:

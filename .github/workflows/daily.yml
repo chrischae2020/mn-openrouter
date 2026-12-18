@@ -2,8 +2,7 @@ name: Daily OpenRouter data
 
 on:
   schedule:
-    - cron: "7 7 * * *"  # 7:07am every day; off the hour to avoid GitHub delays
-      timezone: "America/New_York"  # adjusts for daylight saving
+    - cron: "7 12 * * *"  # 12:07 UTC every day (7:07am EST / 8:07am EDT)
   workflow_dispatch:  # adds a "Run workflow" button in the Actions tab
 
 permissions:

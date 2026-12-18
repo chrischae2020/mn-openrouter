@@ -2,8 +2,7 @@ name: Daily rankings
 
 on:
   schedule:
-    - cron: "12 7 * * *"  # 7:12am every day; off the hour to avoid GitHub delays
-      timezone: "America/New_York"  # adjusts for daylight saving
+    - cron: "12 12 * * *"  # 12:12 UTC every day (7:12am EST / 8:12am EDT)
   workflow_dispatch:  # adds a "Run workflow" button in the Actions tab
 
 permissions:
